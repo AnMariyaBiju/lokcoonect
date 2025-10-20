@@ -1,0 +1,196 @@
+/* Premium Notification Component */
+
+.premium-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    min-width: 350px;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 10000;
+    animation: slideInFromRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.premium-notification.exiting {
+    animation: slideOutToRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInFromRight {
+    0% {
+        opacity: 0;
+        transform: translateX(100%) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes slideOutToRight {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%) scale(0.8);
+    }
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    padding: 20px 50px 20px 20px;
+    gap: 15px;
+}
+
+.notification-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.notification-message {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 500;
+    color: #2c3e50;
+    line-height: 1.4;
+}
+
+.notification-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #95a5a6;
+    cursor: pointer;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.notification-close:hover {
+    background: rgba(149, 165, 166, 0.2);
+    color: #7f8c8d;
+}
+
+.notification-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    animation: progressShrink linear;
+    transform-origin: left;
+}
+
+@keyframes progressShrink {
+    0% {
+        transform: scaleX(1);
+    }
+    100% {
+        transform: scaleX(0);
+    }
+}
+
+/* Type-specific styling */
+.premium-notification.success {
+    border-left: 4px solid #27ae60;
+}
+
+.premium-notification.success .notification-icon {
+    background: rgba(39, 174, 96, 0.1);
+    color: #27ae60;
+}
+
+.premium-notification.success .progress-bar {
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+}
+
+.premium-notification.error {
+    border-left: 4px solid #e74c3c;
+}
+
+.premium-notification.error .notification-icon {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+}
+
+.premium-notification.error .progress-bar {
+    background: linear-gradient(90deg, #e74c3c, #c0392b);
+}
+
+.premium-notification.warning {
+    border-left: 4px solid #f39c12;
+}
+
+.premium-notification.warning .notification-icon {
+    background: rgba(243, 156, 18, 0.1);
+    color: #f39c12;
+}
+
+.premium-notification.warning .progress-bar {
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+}
+
+.premium-notification.info {
+    border-left: 4px solid #3498db;
+}
+
+.premium-notification.info .notification-icon {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+}
+
+.premium-notification.info .progress-bar {
+    background: linear-gradient(90deg, #3498db, #2980b9);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .premium-notification {
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+        max-width: none;
+    }
+    
+    .notification-content {
+        padding: 15px 40px 15px 15px;
+    }
+    
+    .notification-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+    }
+    
+    .notification-message {
+        font-size: 14px;
+    }
+}

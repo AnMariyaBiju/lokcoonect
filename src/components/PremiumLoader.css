@@ -1,0 +1,307 @@
+/* Premium Loader Components */
+
+.premium-loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.premium-loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.premium-loader-container.small {
+    gap: 10px;
+}
+
+.premium-loader-container.large {
+    gap: 30px;
+}
+
+.loader-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: #667eea;
+    text-align: center;
+    animation: fadeInUp 0.5s ease-out 0.2s both;
+}
+
+.premium-loader-container.small .loader-text {
+    font-size: 14px;
+}
+
+.premium-loader-container.large .loader-text {
+    font-size: 18px;
+}
+
+/* Spinner Loader */
+.premium-spinner-loader {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(102, 126, 234, 0.2);
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.premium-loader-container.small .premium-spinner-loader {
+    width: 30px;
+    height: 30px;
+    border-width: 3px;
+}
+
+.premium-loader-container.large .premium-spinner-loader {
+    width: 70px;
+    height: 70px;
+    border-width: 5px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Dots Loader */
+.premium-dots-loader {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.premium-dots-loader .dot {
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    animation: dotBounce 1.4s ease-in-out infinite both;
+}
+
+.premium-loader-container.small .premium-dots-loader .dot {
+    width: 8px;
+    height: 8px;
+}
+
+.premium-loader-container.large .premium-dots-loader .dot {
+    width: 16px;
+    height: 16px;
+}
+
+.premium-dots-loader .dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.premium-dots-loader .dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes dotBounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Pulse Loader */
+.premium-pulse-loader {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.premium-loader-container.small .premium-pulse-loader {
+    width: 40px;
+    height: 40px;
+}
+
+.premium-loader-container.large .premium-pulse-loader {
+    width: 80px;
+    height: 80px;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* Wave Loader */
+.premium-wave-loader {
+    display: flex;
+    gap: 4px;
+    align-items: end;
+    height: 40px;
+}
+
+.premium-loader-container.small .premium-wave-loader {
+    height: 30px;
+}
+
+.premium-loader-container.large .premium-wave-loader {
+    height: 50px;
+}
+
+.premium-wave-loader .wave-bar {
+    width: 6px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 3px;
+    animation: waveStretch 1.2s ease-in-out infinite;
+}
+
+.premium-loader-container.small .premium-wave-loader .wave-bar {
+    width: 4px;
+}
+
+.premium-loader-container.large .premium-wave-loader .wave-bar {
+    width: 8px;
+}
+
+.premium-wave-loader .wave-bar:nth-child(1) {
+    animation-delay: -1.1s;
+}
+
+.premium-wave-loader .wave-bar:nth-child(2) {
+    animation-delay: -1.0s;
+}
+
+.premium-wave-loader .wave-bar:nth-child(3) {
+    animation-delay: -0.9s;
+}
+
+.premium-wave-loader .wave-bar:nth-child(4) {
+    animation-delay: -0.8s;
+}
+
+.premium-wave-loader .wave-bar:nth-child(5) {
+    animation-delay: -0.7s;
+}
+
+@keyframes waveStretch {
+    0%, 40%, 100% {
+        transform: scaleY(0.4);
+    }
+    20% {
+        transform: scaleY(1.0);
+    }
+}
+
+/* Gradient Loader */
+.premium-gradient-loader {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        #667eea 0deg,
+        #764ba2 90deg,
+        #f093fb 180deg,
+        #f5576c 270deg,
+        #667eea 360deg
+    );
+    animation: gradientSpin 2s linear infinite;
+    position: relative;
+}
+
+.premium-loader-container.small .premium-gradient-loader {
+    width: 40px;
+    height: 40px;
+}
+
+.premium-loader-container.large .premium-gradient-loader {
+    width: 80px;
+    height: 80px;
+}
+
+.premium-gradient-loader::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70%;
+    height: 70%;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes gradientSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Skeleton Loader */
+.premium-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+
+.premium-skeleton.text {
+    height: 16px;
+    margin-bottom: 8px;
+}
+
+.premium-skeleton.title {
+    height: 24px;
+    width: 60%;
+    margin-bottom: 16px;
+}
+
+.premium-skeleton.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.premium-skeleton.card {
+    height: 200px;
+    width: 100%;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200px 0;
+    }
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .premium-loader-overlay {
+        background: rgba(0, 0, 0, 0.7);
+    }
+    
+    .loader-text {
+        color: #a8b3ff;
+    }
+    
+    .premium-skeleton {
+        background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+        background-size: 200px 100%;
+    }
+}
